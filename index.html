@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,6 +14,9 @@
  --muted:#aaa3bd;
  --primary:#9675ff;
  --border:#302644;
+ --ok:#4cd6a0;
+ --warn:#ffc857;
+ --bad:#ff6b8a;
 }
 body.light {
  --bg:#f5f2ff;
@@ -38,18 +40,12 @@ header {
  position:sticky;top:0;z-index:99;
  background:var(--bg);border-bottom:1px solid var(--border);
 }
-.nav {
- display:flex;justify-content:space-between;align-items:center;
- min-height:70px;gap:15px;
-}
+.nav {display:flex;justify-content:space-between;align-items:center;min-height:70px;gap:15px}
 .logo {font-size:23px;font-weight:900;color:var(--primary)}
 .nav-links {display:flex;gap:22px;align-items:center}
 .nav-links a {font-size:13px;color:var(--muted)}
 .nav-links a:hover {color:var(--primary)}
-.theme {
- border:1px solid var(--border);background:var(--card);
- color:var(--text);padding:8px 12px;border-radius:9px;
-}
+.theme {border:1px solid var(--border);background:var(--card);color:var(--text);padding:8px 12px;border-radius:9px}
 .menu {display:none;background:none;border:0;color:var(--text);font-size:25px}
 .hero {
  min-height:85vh;display:flex;align-items:center;
@@ -67,15 +63,22 @@ p {color:var(--muted)}
 .hero p {max-width:570px;line-height:1.9}
 .actions {display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
 .btn {
- padding:12px 20px;border-radius:9px;
- display:inline-block;font-weight:bold;font-size:14px;
+ padding:12px 20px;border-radius:9px;display:inline-block;font-weight:bold;font-size:14px;
  background:var(--primary);color:#fff;border:1px solid var(--primary);
 }
 .btn.secondary {background:transparent;color:var(--text)}
 .btn:hover {transform:translateY(-3px);opacity:.9}
+.hero-phone {
+ display:inline-flex;align-items:center;gap:8px;margin-top:20px;
+ font-size:14px;color:var(--muted);
+}
+.hero-phone b {color:var(--text)}
+
+/* Profile picture */
 .avatar-wrap {position:relative;flex-shrink:0}
 .avatar {
- width:260px;height:260px;border-radius:50%;
+ width:280px;height:280px;border-radius:50%;
+ position:relative;overflow:hidden;
  display:flex;align-items:center;justify-content:center;
  font-size:110px;
  background:radial-gradient(circle,#3c2868,#17112c);
@@ -83,110 +86,171 @@ p {color:var(--muted)}
  box-shadow:0 0 55px #9675ff55;
  animation:float 4s ease-in-out infinite;
 }
-@keyframes float {
- 0%,100%{transform:translateY(0)}
- 50%{transform:translateY(-13px)}
+.avatar img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.avatar-badge {
+ position:absolute;right:6px;bottom:18px;
+ background:var(--surface);border:1px solid var(--border);
+ padding:7px 12px;border-radius:20px;font-size:12px;color:var(--text);
+ box-shadow:0 6px 20px #0006;
 }
+@keyframes float {0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+
 section {padding:75px 0}
 .section-title {text-align:center;margin-bottom:35px}
 .section-title h2 {font-size:34px}
 .section-title p {margin-top:8px}
 .about-box {
  background:var(--surface);border:1px solid var(--border);
- padding:30px;border-radius:18px;text-align:center;
- max-width:800px;margin:auto;
+ padding:30px;border-radius:18px;text-align:center;max-width:800px;margin:auto;
 }
 .about-box p {line-height:1.9}
-.info {
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:12px;margin-top:25px;
-}
-.info div {
- padding:15px;background:var(--card);
- border-radius:10px;font-size:13px;
-}
+.info {display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}
+.info div {padding:15px;background:var(--card);border-radius:10px;font-size:13px}
 .info strong {display:block;color:var(--primary);margin-bottom:4px}
 .grid {display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .card {
  background:var(--card);border:1px solid var(--border);
  border-radius:15px;padding:23px;transition:.3s;
 }
-.card:hover {
- transform:translateY(-6px);border-color:var(--primary);
- box-shadow:0 10px 35px #9675ff15;
-}
+.card:hover {transform:translateY(-6px);border-color:var(--primary);box-shadow:0 10px 35px #9675ff15}
 .card-icon {font-size:35px;margin-bottom:15px}
 .card h3 {margin-bottom:8px}
 .card p {font-size:13px;line-height:1.8}
 .skill {margin-bottom:23px}
 .skill-top {display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px}
 .bar {height:8px;background:var(--border);border-radius:20px;overflow:hidden}
-.bar span {
- display:block;height:100%;width:var(--level);
- background:linear-gradient(90deg,#7455df,#b39cff);
- border-radius:20px;
-}
+.bar span {display:block;height:100%;width:var(--level);background:linear-gradient(90deg,#7455df,#b39cff);border-radius:20px}
+
+/* Project cards with design preview */
+.project-card {padding:0;overflow:hidden;display:flex;flex-direction:column}
+.project-body {padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.project-body h3 {display:flex;align-items:center;gap:8px}
 .project-tags {display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}
-.tag {
- font-size:10px;padding:5px 9px;border-radius:20px;
- background:#9675ff20;color:var(--primary);
+.tag {font-size:10px;padding:5px 9px;border-radius:20px;background:#9675ff20;color:var(--primary)}
+.project-btn {background:transparent;border:0;color:var(--primary);margin-top:auto;font-weight:bold;text-align:left;padding-top:6px}
+
+.preview {
+ position:relative;cursor:pointer;
+ background:linear-gradient(135deg,#241a44,#120d24);
+ padding:16px 16px 0;border-bottom:1px solid var(--border);
+ height:190px;overflow:hidden;
 }
-.project-btn {
- background:transparent;border:0;color:var(--primary);
- margin-top:14px;font-weight:bold;
+.preview .real {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;z-index:2}
+.preview-zoom {
+ position:absolute;right:10px;top:10px;z-index:3;font-size:11px;
+ background:#000a;color:#fff;padding:4px 9px;border-radius:20px;opacity:0;transition:.25s;
 }
-.contact-box {
- max-width:600px;margin:auto;background:var(--surface);
- padding:25px;border:1px solid var(--border);border-radius:16px;
+.preview:hover .preview-zoom {opacity:1}
+.big-preview {height:auto;min-height:230px;cursor:default;border-radius:12px;border:1px solid var(--border);margin:14px 0}
+.big-preview .win {transform-origin:top center}
+
+/* Mock browser window */
+.win {
+ background:#f6f4ff;border-radius:10px 10px 0 0;height:100%;
+ overflow:hidden;box-shadow:0 10px 30px #0007;color:#2a2147;font-size:9px;
 }
+.win-bar {display:flex;align-items:center;gap:5px;background:#e6e0fa;padding:6px 9px}
+.win-bar i {width:7px;height:7px;border-radius:50%;background:#bdb2e6;display:block}
+.win-bar em {
+ margin-left:8px;flex:1;background:#fff;border-radius:10px;padding:2px 9px;
+ font-style:normal;color:#8a80ad;font-size:8px;white-space:nowrap;overflow:hidden;
+}
+.win-body {padding:10px}
+.mk-top {display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.mk-top b {font-size:10px;color:#4b2fb3}
+.mk-pill {background:#7455df;color:#fff;padding:3px 8px;border-radius:10px;font-size:8px}
+.mk-row {display:flex;align-items:center;gap:7px;background:#fff;border-radius:7px;padding:6px 8px;margin-bottom:6px}
+.mk-ava {width:18px;height:18px;border-radius:50%;background:#cfc3ff;flex-shrink:0}
+.mk-name {width:62px;flex-shrink:0;font-weight:bold}
+.mk-bar {flex:1;height:7px;background:#e9e4fb;border-radius:6px;overflow:hidden}
+.mk-bar span {display:block;height:100%;background:linear-gradient(90deg,#7455df,#b39cff)}
+.mk-num {width:26px;text-align:right;font-weight:bold;color:#4b2fb3}
+.mk-stats {display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+.mk-stat {background:#fff;border-radius:7px;padding:6px 7px}
+.mk-stat b {display:block;font-size:13px;color:#4b2fb3}
+.mk-stat span {color:#8a80ad}
+.mk-line {height:6px;background:#e3dcf8;border-radius:4px;margin:6px 0}
+.mk-map {
+ position:relative;height:104px;border-radius:7px;overflow:hidden;
+ background:#dfeeea;
+}
+.mk-map .blob {position:absolute;border-radius:50%;filter:blur(7px);opacity:.85}
+.mk-map .road {position:absolute;height:2px;background:#fff9;transform-origin:left center}
+.mk-map .pin {position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid #4b2fb3}
+.mk-legend {display:flex;gap:8px;margin-top:6px;color:#6a6190}
+.mk-legend i {display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:3px;vertical-align:middle}
+.mk-split {display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+
+/* Contact */
+.contact-wrap {display:grid;grid-template-columns:1fr 1.2fr;gap:20px;max-width:900px;margin:auto}
+.contact-info {display:flex;flex-direction:column;gap:12px}
+.contact-item {
+ display:flex;align-items:center;gap:14px;
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:14px;padding:16px;transition:.3s;
+}
+a.contact-item:hover {border-color:var(--primary);transform:translateX(4px)}
+.contact-item .ci {
+ width:44px;height:44px;border-radius:12px;flex-shrink:0;
+ background:#9675ff22;display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.contact-item small {display:block;color:var(--muted);font-size:11px}
+.contact-item span {font-weight:bold;font-size:14px;word-break:break-word}
+.contact-box {background:var(--surface);padding:25px;border:1px solid var(--border);border-radius:16px}
 input,textarea {
  width:100%;padding:14px;margin:7px 0 13px;
  border:1px solid var(--border);border-radius:9px;
- background:var(--card);color:var(--text);outline:none;
+ background:var(--card);color:var(--text);outline:none;font:inherit;
 }
 input:focus,textarea:focus {border-color:var(--primary)}
 textarea {min-height:130px;resize:vertical}
 .contact-box button {width:100%}
-.socials {display:flex;justify-content:center;gap:20px;margin-top:25px}
+.socials {display:flex;justify-content:center;gap:20px;margin-top:30px}
 .socials a {color:var(--primary);font-size:14px}
-footer {
- padding:25px;text-align:center;border-top:1px solid var(--border);
- color:var(--muted);font-size:12px;
-}
+footer {padding:25px;text-align:center;border-top:1px solid var(--border);color:var(--muted);font-size:12px}
 .top {
- position:fixed;right:18px;bottom:20px;
- background:var(--primary);color:white;border:0;
+ position:fixed;right:18px;bottom:20px;background:var(--primary);color:white;border:0;
  padding:12px 15px;border-radius:10px;display:none;
 }
 .top.show {display:block}
 .reveal {opacity:0;transform:translateY(25px);transition:.7s}
 .reveal.visible {opacity:1;transform:translateY(0)}
+
+/* Modal */
 .modal {
- display:none;position:fixed;inset:0;z-index:200;
- background:#000b;align-items:center;justify-content:center;padding:20px;
+ display:none;position:fixed;inset:0;z-index:200;overflow-y:auto;
+ background:#000b;align-items:flex-start;justify-content:center;padding:20px;
 }
 .modal.active {display:flex}
 .modal-content {
  background:var(--surface);border:1px solid var(--border);
- padding:25px;border-radius:15px;max-width:450px;width:100%;
+ padding:25px;border-radius:15px;max-width:560px;width:100%;margin:auto;
 }
-.modal-close {float:right;background:none;border:0;color:var(--text);font-size:24px}
+.modal-close {float:right;background:none;border:0;color:var(--text);font-size:26px;line-height:1}
+.feature-list {list-style:none;margin-top:6px}
+.feature-list li {color:var(--muted);font-size:13px;padding:5px 0 5px 22px;position:relative}
+.feature-list li::before {content:"✓";position:absolute;left:0;color:var(--ok);font-weight:bold}
+
 @media(max-width:760px) {
  .menu {display:block}
  .nav-links {
- display:none;position:absolute;top:70px;left:0;width:100%;
- background:var(--surface);padding:22px;
- flex-direction:column;border-bottom:1px solid var(--border);
+  display:none;position:absolute;top:70px;left:0;width:100%;
+  background:var(--surface);padding:22px;flex-direction:column;border-bottom:1px solid var(--border);
  }
  .nav-links.open {display:flex}
  .hero {flex-direction:column-reverse;text-align:center;padding:65px 0}
  .hero p {margin:auto}
  .actions {justify-content:center}
- .avatar {width:185px;height:185px;font-size:80px}
+ .avatar {width:200px;height:200px;font-size:80px}
  .grid {grid-template-columns:1fr}
  .info {grid-template-columns:1fr}
+ .contact-wrap {grid-template-columns:1fr}
  section {padding:60px 0}
  .section-title h2 {font-size:29px}
+}
+@media(prefers-reduced-motion:reduce){
+ .avatar{animation:none}
+ .reveal{opacity:1;transform:none;transition:none}
 }
 </style>
 </head>
@@ -223,9 +287,15 @@ footer {
    <a href="#projects" class="btn">Explore My Projects →</a>
    <a href="#contact" class="btn secondary">Contact Me</a>
   </div>
+  <div class="hero-phone">📞 <b data-phone-text></b></div>
  </div>
  <div class="avatar-wrap">
-  <div class="avatar">👨‍💻</div>
+  <div class="avatar">
+   <span>👨‍💻</span>
+   
+   <img id="profileImg"  alt="Photo of Jerald Mariano Alcantara">
+  </div>
+  <div class="avatar-badge">🎓 BSIT Student</div>
  </div>
 </section>
 
@@ -305,31 +375,9 @@ footer {
  <div class="container">
   <div class="section-title">
    <h2>Featured <span class="gradient">Projects</span></h2>
-   <p>Some of my academic and development projects.</p>
+   <p>Tap a design preview to see it bigger.</p>
   </div>
-  <div class="grid">
-   <div class="card reveal">
-    <div class="card-icon">🗳️</div>
-    <h3>SELG Online Voting System</h3>
-    <p>A web-based school election platform designed to manage voters, candidates, and election results.</p>
-    <div class="project-tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">JavaScript</span></div>
-    <button class="project-btn" onclick="showProject(0)">View Details →</button>
-   </div>
-   <div class="card reveal">
-    <div class="card-icon">🌍</div>
-    <h3>Super El Niño GIS</h3>
-    <p>A GIS-based project focused on mapping and analyzing climate-related risk areas in Nueva Ecija.</p>
-    <div class="project-tags"><span class="tag">GIS</span><span class="tag">Database</span><span class="tag">Mapping</span></div>
-    <button class="project-btn" onclick="showProject(1)">View Details →</button>
-   </div>
-   <div class="card reveal">
-    <div class="card-icon">👥</div>
-    <h3>Talavera Youth Rise</h3>
-    <p>An integrated youth development and management information system for the Municipality of Talavera.</p>
-    <div class="project-tags"><span class="tag">Web System</span><span class="tag">PHP</span><span class="tag">Database</span></div>
-    <button class="project-btn" onclick="showProject(2)">View Details →</button>
-   </div>
-  </div>
+  <div class="grid" id="projectGrid"></div>
  </div>
 </section>
 
@@ -339,21 +387,37 @@ footer {
    <h2>Contact <span class="gradient">Me</span></h2>
    <p>Let's connect and talk about technology and projects.</p>
   </div>
-  <div class="contact-box reveal">
-   <form id="contactForm">
-    <label>Your Name</label>
-    <input id="senderName" required placeholder="Enter your name">
-    <label>Your Email</label>
-    <input id="senderEmail" type="email" required placeholder="Enter your email">
-    <label>Message</label>
-    <textarea id="senderMessage" required placeholder="Write your message..."></textarea>
-    <button class="btn" type="submit">Send Message ✉</button>
-   </form>
-   <div class="socials">
-    <a href="https://facebook.com/" target="_blank">Facebook</a>
-    <a href="https://github.com/" target="_blank">GitHub</a>
-    <a href="https://linkedin.com/" target="_blank">LinkedIn</a>
+  <div class="contact-wrap reveal">
+   <div class="contact-info">
+    <a class="contact-item" id="phoneLink" href="#">
+     <div class="ci">📞</div>
+     <div><small>Contact number</small><span data-phone-text></span></div>
+    </a>
+    <a class="contact-item" id="emailLink" href="#">
+     <div class="ci">✉️</div>
+     <div><small>Email</small><span data-email-text></span></div>
+    </a>
+    <div class="contact-item">
+     <div class="ci">📍</div>
+     <div><small>Location</small><span data-location-text></span></div>
+    </div>
    </div>
+   <div class="contact-box">
+    <form id="contactForm">
+     <label>Your Name</label>
+     <input id="senderName" required placeholder="Enter your name">
+     <label>Your Email</label>
+     <input id="senderEmail" type="email" required placeholder="Enter your email">
+     <label>Message</label>
+     <textarea id="senderMessage" required placeholder="Write your message..."></textarea>
+     <button class="btn" type="submit">Send Message ✉</button>
+    </form>
+   </div>
+  </div>
+  <div class="socials">
+   <a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a>
+   <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+   <a href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
   </div>
  </div>
 </section>
@@ -361,14 +425,17 @@ footer {
 
 <div class="modal" id="projectModal">
  <div class="modal-content">
-  <button class="modal-close" onclick="closeProject()">×</button>
+  <button class="modal-close" onclick="closeProject()" aria-label="Close">×</button>
   <h2 id="modalTitle"></h2>
-  <br>
+  <div class="preview big-preview" id="modalPreview"></div>
   <p id="modalDescription"></p>
- </div>
+  <br>
+  <ul class="feature-list" id="modalFeatures"></ul>
+  <div class="project-tags" id="modalTags"></div>
+</div>
 </div>
 
-<button class="top" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<button class="top" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
 
 <footer>
  <h3 class="gradient">JMA. PORTFOLIO</h3>
@@ -377,55 +444,415 @@ footer {
 </footer>
 
 <script>
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
+/* ===== I-EDIT DITO ANG CONTACT DETAILS MO ===== */
+const CONTACT = {
+ phone: "+63 912 345 6789",       // ← palitan ng number mo
+ email: "YOUR_EMAIL@example.com", // ← palitan ng email mo
+ location: "Nueva Ecija, Philippines"
+};
+/* ================================================ */
 
-menuBtn.onclick = () => {
- navLinks.classList.toggle("open");
+/* ===== PICTURE MO (naka-embed, huwag galawin) ===== */
+const PHOTO = [
+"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"
+].join("");
+
+/* Contact details */
+document.querySelectorAll("[data-phone-text]").forEach(el => el.textContent = CONTACT.phone);
+document.querySelectorAll("[data-email-text]").forEach(el => el.textContent = CONTACT.email);
+document.querySelectorAll("[data-location-text]").forEach(el => el.textContent = CONTACT.location);
+document.getElementById("phoneLink").href = "tel:" + CONTACT.phone.replace(/[^+\d]/g,"");
+document.getElementById("emailLink").href = "mailto:" + CONTACT.email;
+
+/* Profile picture (naka-embed sa baba ng file) */
+const profileImg = document.getElementById("profileImg");
+profileImg.onerror = function(){ this.remove(); };
+profileImg.src = "data:image/jpeg;base64," + PHOTO;
+
+/* Project design previews (CSS mockups).
+   Kung gusto mo ng totoong screenshot, ilagay sa images/ folder
+   at palitan ang "shot" ng pangalan ng file. */
+const mockups = {
+ voting: `
+  <div class="win">
+   <div class="win-bar"><i></i><i></i><i></i><em>selg-voting/results</em></div>
+   <div class="win-body">
+    <div class="mk-top"><b>🗳️ SELG Election Results</b><span class="mk-pill">Live</span></div>
+    <div class="mk-row"><div class="mk-ava"></div><div class="mk-name">President</div><div class="mk-bar"><span style="width:78%"></span></div><div class="mk-num">78</div></div>
+    <div class="mk-row"><div class="mk-ava"></div><div class="mk-name">Vice Pres.</div><div class="mk-bar"><span style="width:62%"></span></div><div class="mk-num">62</div></div>
+    <div class="mk-row"><div class="mk-ava"></div><div class="mk-name">Secretary</div><div class="mk-bar"><span style="width:45%"></span></div><div class="mk-num">45</div></div>
+    <div class="mk-row"><div class="mk-ava"></div><div class="mk-name">Treasurer</div><div class="mk-bar"><span style="width:30%"></span></div><div class="mk-num">30</div></div>
+   </div>
+  </div>`,
+ gis: `
+  <div class="win">
+   <div class="win-bar"><i></i><i></i><i></i><em>ne-drought-gis/map</em></div>
+   <div class="win-body">
+    <div class="mk-top"><b>🌍 Drought Risk Map</b><span class="mk-pill">Nueva Ecija</span></div>
+    <div class="mk-map">
+     <div class="blob" style="left:6%;top:10%;width:46px;height:40px;background:#ff6b8a"></div>
+     <div class="blob" style="left:34%;top:34%;width:58px;height:46px;background:#ffc857"></div>
+     <div class="blob" style="left:62%;top:8%;width:50px;height:44px;background:#ff6b8a"></div>
+     <div class="blob" style="left:70%;top:52%;width:54px;height:40px;background:#4cd6a0"></div>
+     <div class="blob" style="left:8%;top:58%;width:48px;height:36px;background:#4cd6a0"></div>
+     <div class="road" style="left:0;top:48%;width:120%;transform:rotate(-12deg)"></div>
+     <div class="road" style="left:20%;top:0;width:120%;transform:rotate(55deg)"></div>
+     <div class="pin" style="left:22%;top:26%"></div>
+     <div class="pin" style="left:52%;top:50%"></div>
+     <div class="pin" style="left:80%;top:30%"></div>
+    </div>
+    <div class="mk-legend"><span><i style="background:#ff6b8a"></i>High</span><span><i style="background:#ffc857"></i>Medium</span><span><i style="background:#4cd6a0"></i>Low</span></div>
+   </div>
+  </div>`,
+ youth: `
+  <div class="win">
+   <div class="win-bar"><i></i><i></i><i></i><em>talavera-youth-rise/dashboard</em></div>
+   <div class="win-body">
+    <div class="mk-top"><b>👥 Talavera Youth Rise</b><span class="mk-pill">Admin</span></div>
+    <div class="mk-stats">
+     <div class="mk-stat"><b>248</b><span>Youth</span></div>
+     <div class="mk-stat"><b>12</b><span>Programs</span></div>
+     <div class="mk-stat"><b>18</b><span>Barangays</span></div>
+    </div>
+    <div class="mk-row"><div class="mk-ava"></div><div class="mk-bar"><span style="width:85%"></span></div></div>
+    <div class="mk-row"><div class="mk-ava"></div><div class="mk-bar"><span style="width:60%"></span></div></div>
+    <div class="mk-line" style="width:80%"></div>
+   </div>
+  </div>`
 };
 
+const projects = [
+ {
+  icon:"🗳️", title:"SELG Online Voting System",
+  short:"A web-based school election platform designed to manage voters, candidates, and election results.",
+  description:"A school election management platform designed for Mamandil Elementary School. Its planned and developed features include voter management, candidate management, online voting, and election results.",
+  features:["Voter management","Candidate management","Online voting","Election results"],
+  tags:["PHP","MySQL","JavaScript"], mock:"voting", shot:"images/voting.png"
+ },
+ {
+  icon:"🌍", title:"Super El Niño GIS",
+  short:"A GIS-based project focused on mapping and analyzing climate-related risk areas in Nueva Ecija.",
+  description:"A GIS-based academic project focused on Nueva Ecija. It aims to map areas at risk from extreme heat, drought, water shortages, and agricultural impacts.",
+  features:["Interactive risk map","Extreme heat and drought areas","Water shortage and agriculture impact"],
+  tags:["GIS","Database","Mapping"], mock:"gis", shot:"images/gis.png"
+ },
+ {
+  icon:"👥", title:"Talavera Youth Rise",
+  short:"An integrated youth development and management information system for the Municipality of Talavera.",
+  description:"An integrated out-of-school youth development and empowerment framework and web-based management information system for the Municipality of Talavera, Nueva Ecija.",
+  features:["Youth development framework","Web-based management information system"],
+  tags:["Web System","PHP","Database"], mock:"youth", shot:"images/youth.png"
+ }
+];
+
+function previewHTML(p, big){
+ return mockups[p.mock] +
+  `<img class="real" src="${p.shot}" alt="${p.title} screenshot" onerror="this.remove()">` +
+  (big ? "" : `<span class="preview-zoom">🔍 View</span>`);
+}
+
+document.getElementById("projectGrid").innerHTML = projects.map((p,i) => `
+ <div class="card project-card reveal">
+  <div class="preview" onclick="showProject(${i})" role="button" tabindex="0" aria-label="View ${p.title} design">
+   ${previewHTML(p,false)}
+  </div>
+  <div class="project-body">
+   <h3>${p.icon} ${p.title}</h3>
+   <p>${p.short}</p>
+   <div class="project-tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+   <button class="project-btn" onclick="showProject(${i})">View Details →</button>
+  </div>
+ </div>`).join("");
+
+/* Nav, theme, scroll */
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+menuBtn.onclick = () => navLinks.classList.toggle("open");
 document.querySelectorAll(".nav-links a").forEach(link => {
  link.onclick = () => navLinks.classList.remove("open");
 });
-
 document.getElementById("themeBtn").onclick = () => {
  document.body.classList.toggle("light");
  document.getElementById("themeBtn").textContent =
- document.body.classList.contains("light") ? "🌙" : "☀️";
+  document.body.classList.contains("light") ? "🌙" : "☀️";
 };
 
 const observer = new IntersectionObserver(entries => {
  entries.forEach(entry => {
-  if(entry.isIntersecting) {
-   entry.target.classList.add("visible");
-  }
+  if(entry.isIntersecting) entry.target.classList.add("visible");
  });
 },{threshold:0.1});
-
 document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
 window.addEventListener("scroll", () => {
  document.getElementById("topBtn").classList.toggle("show",window.scrollY > 400);
 });
 
-const projects = [
- {
-  title:"SELG Online Voting System",
-  description:"A school election management platform designed for Mamandil Elementary School. Its planned and developed features include voter management, candidate management, online voting, and election results."
- },
- {
-  title:"Super El Niño GIS",
-  description:"A GIS-based academic project focused on Nueva Ecija. It aims to map areas at risk from extreme heat, drought, water shortages, and agricultural impacts."
- },
- {
-  title:"Talavera Youth Rise",
-  description:"An integrated out-of-school youth development and empowerment framework and web-based management information system for the Municipality of Talavera, Nueva Ecija."
- }
-];
-
+/* Modal */
 function showProject(index) {
- document.getElementById("modalTitle").textContent = projects[index].title;
- document.getElementById("modalDescription").textContent = projects[index].description;
+ const p = projects[index];
+ document.getElementById("modalTitle").textContent = p.icon + " " + p.title;
+ document.getElementById("modalPreview").innerHTML = previewHTML(p,true);
+ document.getElementById("modalDescription").textContent = p.description;
+ document.getElementById("modalFeatures").innerHTML = p.features.map(f=>`<li>${f}</li>`).join("");
+ document.getElementById("modalTags").innerHTML = p.tags.map(t=>`<span class="tag">${t}</span>`).join("");
  document.getElementById("projectModal").classList.add("active");
 }
 function closeProject() {
@@ -434,10 +861,11 @@ function closeProject() {
 document.getElementById("projectModal").onclick = e => {
  if(e.target.id === "projectModal") closeProject();
 };
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeProject(); });
 
+/* Contact form -> opens email app */
 document.getElementById("contactForm").onsubmit = function(e) {
  e.preventDefault();
- const recipient = "YOUR_EMAIL@example.com";
  const name = document.getElementById("senderName").value;
  const email = document.getElementById("senderEmail").value;
  const message = document.getElementById("senderMessage").value;
@@ -445,7 +873,7 @@ document.getElementById("contactForm").onsubmit = function(e) {
  const body = encodeURIComponent(
   "Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message
  );
- window.location.href = "mailto:" + recipient + "?subject=" + subject + "&body=" + body;
+ window.location.href = "mailto:" + CONTACT.email + "?subject=" + subject + "&body=" + body;
 };
 </script>
 </body>
