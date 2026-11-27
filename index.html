@@ -287,7 +287,6 @@ footer {padding:25px;text-align:center;border-top:1px solid var(--border);color:
    <a href="#projects" class="btn">Explore My Projects →</a>
    <a href="#contact" class="btn secondary">Contact Me</a>
   </div>
-  <div class="hero-phone">📞 <b data-phone-text></b></div>
  </div>
  <div class="avatar-wrap">
   <div class="avatar">
@@ -391,7 +390,7 @@ footer {padding:25px;text-align:center;border-top:1px solid var(--border);color:
    <div class="contact-info">
     <a class="contact-item" id="phoneLink" href="#">
      <div class="ci">📞</div>
-     <div><small>Contact number</small><span data-phone-text></span></div>
+     <div><small id="phoneHint">Contact number (tap to show)</small><span id="phoneText"></span></div>
     </a>
     <a class="contact-item" id="emailLink" href="#">
      <div class="ci">✉️</div>
@@ -448,7 +447,7 @@ footer {padding:25px;text-align:center;border-top:1px solid var(--border);color:
 const CONTACT = {
  phone: "09682802452",       // ← palitan ng number mo
  email: "jeraldalcantara115@gmail.com", // ← palitan ng email mo
- location: "Talavera, Nueva Ecija, Philippines"
+ location: "Nueva Ecija, Philippines"
 };
 /* ================================================ */
 
@@ -715,10 +714,22 @@ const PHOTO = [
 ].join("");
 
 /* Contact details */
-document.querySelectorAll("[data-phone-text]").forEach(el => el.textContent = CONTACT.phone);
 document.querySelectorAll("[data-email-text]").forEach(el => el.textContent = CONTACT.email);
 document.querySelectorAll("[data-location-text]").forEach(el => el.textContent = CONTACT.location);
-document.getElementById("phoneLink").href = "tel:" + CONTACT.phone.replace(/[^+\d]/g,"");
+/* Naka-hide ang number hanggang i-tap (para iwas spam/bots) */
+const phoneLink = document.getElementById("phoneLink");
+const phoneText = document.getElementById("phoneText");
+let phoneShown = false;
+phoneText.textContent = CONTACT.phone.slice(0,7) + " ••• ••••";
+phoneLink.onclick = function(e){
+ if(!phoneShown){
+  e.preventDefault();
+  phoneShown = true;
+  phoneText.textContent = CONTACT.phone;
+  document.getElementById("phoneHint").textContent = "Contact number (tap again to call)";
+  phoneLink.href = "tel:" + CONTACT.phone.replace(/[^+\d]/g,"");
+ }
+};
 document.getElementById("emailLink").href = "mailto:" + CONTACT.email;
 
 /* Profile picture (naka-embed sa baba ng file) */
